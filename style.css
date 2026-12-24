@@ -1,0 +1,52 @@
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #faf7f2;
+  color: #1f2a44;
+  font-family: sans-serif;
+}
+
+.hero,
+.id-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: 100px;
+  margin: 0;
+}
+
+.cursor {
+  font-weight: 100;
+  animation: blink 0.8s step-end infinite;
+}
+
+.arrow {
+  font-size: 30px;
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+.arrow a {
+  text-decoration: none;
+  color: inherit;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .arrow, .cursor { animation: none; }
+}
