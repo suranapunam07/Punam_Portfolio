@@ -50,3 +50,70 @@ h1 {
   html { scroll-behavior: auto; }
   .arrow, .cursor { animation: none; }
 }
+
+.id-section { justify-content: flex-start; overflow: hidden; }
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  transform: translateY(-110%);
+}
+.badge.drop { animation: drop 2s ease-out forwards; }
+
+.strap { width: 22px; height: 20vh; background: #1f2a44; }
+.clip {
+  width: 34px; height: 22px;
+  border: 4px solid #999;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.card { width: 260px; height: 350px; perspective: 1000px; }
+.card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s ease 1.8s;
+}
+.drop .card-inner { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+.back { background: #a9c1d1; }
+.front {
+  background: #fff;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.front img {
+  width: 200px; height: 230px;
+  object-fit: cover;
+  border-radius: 10px;
+  filter: grayscale(1);
+}
+.front h2 { margin: 18px 0 0; }
+.role { font-size: 28px; min-height: 40px; }
+
+@keyframes drop {
+  0%   { transform: translateY(-110%) rotate(8deg); }
+  40%  { transform: translateY(0) rotate(-7deg); }
+  60%  { transform: translateY(0) rotate(5deg); }
+  80%  { transform: translateY(0) rotate(-2deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge.drop { animation: none; transform: none; }
+  .card-inner { transition: none; }
+}
