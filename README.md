@@ -4,7 +4,7 @@
 
 My personal portfolio website, showing my projects, experience and certifications.
 
-**Live site:** https://your-link.vercel.app
+**Live site:** [https://your-link.vercel.app](https://punamportfolio.vercel.app/)
 
 ## Features
 - Typing "Hello" intro
