@@ -114,3 +114,7 @@ $("#prev").onclick = () => track.scrollBy({ left: -track.clientWidth });
 $("#next").onclick = () => track.scrollBy({ left: track.clientWidth });
 
 watch($("#experience"));
+
+watch($("#certifications"));
+
+watch($("#contact"));
