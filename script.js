@@ -117,4 +117,141 @@ watch($("#experience"));
 
 watch($("#certifications"));
 
-watch($("#contact"));
+// changing headline
+const headlines = ["Let's work together!", "Let's connect", "Let's build something meaningful together"];
+let headTimer;
+
+function showHeadline(n) {
+  const el = $("#headline");
+  el.textContent = headlines[n];
+  el.classList.remove("swap");
+  void el.offsetWidth; // restarts the animation
+  el.classList.add("swap");
+  if (!reduce) headTimer = setTimeout(() => showHeadline((n + 1) % headlines.length), 2500);
+}
+
+watch($("#contact"), () => showHeadline(0), () => clearTimeout(headTimer));
+
+// custom cursor and click sparkles
+function make(className, x, y) {
+  const el = document.createElement("span");
+  el.className = className;
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+  document.body.appendChild(el);
+  return el;
+}
+
+if (!reduce) {
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.documentElement.classList.add("custom-cursor");
+    const dot = make("dot", -50, -50);
+    const ring = make("ring", -50, -50);
+    dot.style.left = dot.style.top = ring.style.left = ring.style.top = "0px";
+    dot.style.translate = ring.style.translate = "-50px -50px";
+
+    document.addEventListener("pointermove", (e) => {
+      dot.style.translate = ring.style.translate = `${e.clientX}px ${e.clientY}px`;
+    });
+    document.addEventListener("pointerover", (e) => {
+      ring.classList.toggle("big", !!e.target.closest("a, button"));
+    });
+  }
+
+  document.addEventListener("pointerdown", (e) => {
+    const ripple = make("ripple", e.clientX, e.clientY);
+    ripple.onanimationend = () => ripple.remove();
+
+    for (let i = 0; i < 10; i++) {
+      const star = make("star", e.clientX, e.clientY);
+      const angle = (i / 10) * Math.PI * 2;
+      star.textContent = i % 2 ? "✦" : "★";
+      star.style.color = ["#c65d46", "#e9a23b", "#6f8fcf"][i % 3];
+      star.style.setProperty("--x", Math.cos(angle) * 70 + "px");
+      star.style.setProperty("--y", Math.sin(angle) * 70 + "px");
+      star.onanimationend = () => star.remove();
+    }
+  });
+}
+
+watch($("#activity"));
+
+fetch("https://api.github.com/users/suranapunam07/repos?sort=updated&per_page=20")
+  .then((res) => {
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  })
+  .then((repos) => {
+    const grid = $(".repo-grid");
+    grid.textContent = "";
+    repos.filter((repo) => !repo.fork).slice(0, 6).forEach((repo) => {
+      const card = document.createElement("a");
+      card.className = "repo";
+      card.href = repo.html_url;
+      card.target = "_blank";
+      const name = document.createElement("h3");
+      name.textContent = repo.name;
+      const info = document.createElement("p");
+      info.textContent = repo.language || "Repository";
+      card.append(name, info);
+      grid.appendChild(card);
+    });
+  })
+  .catch(() => {
+    $(".repo-grid").textContent = "See my repositories on GitHub: github.com/suranapunam07";
+  });
+
+  const stats = { views: null, commits: null };
+
+function countUp(id) {
+  const target = stats[id];
+  if (target === null) return;
+  const start = performance.now();
+  function step(now) {
+    const progress = reduce ? 1 : Math.min(Math.max((now - start) / 1500, 0), 1);
+    $("#" + id).textContent = Math.round(target * progress).toLocaleString("en-IN");
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function loadStat(id, url, field) {
+  fetch(url)
+    .then((res) => {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    })
+    .then((data) => {
+      stats[id] = data[field];
+      countUp(id);
+    })
+    .catch(() => console.log("Could not load " + id));
+}
+
+// count one view per browser tab session, and none while testing on your laptop
+const local = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+let seen = false;
+try {
+  seen = sessionStorage.getItem("seen") === "yes";
+  sessionStorage.setItem("seen", "yes");
+} catch (e) {}
+
+const action = local || seen ? "get" : "hit";
+loadStat("views", `https://abacus.jasoncameron.dev/${action}/punam-surana-portfolio/views`, "value");
+loadStat("commits", "https://api.github.com/search/commits?q=author:suranapunam07", "total_count");
+
+watch($("#activity"), () => {
+  countUp("views");
+  countUp("commits");
+});
+
+const menu = $(".menu");
+
+function setMenu(open) {
+  $(".nav").classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
+  menu.textContent = open ? "✕" : "☰";
+}
+
+menu.addEventListener("click", () => setMenu(!$(".nav").classList.contains("open")));
+$(".links").addEventListener("click", () => setMenu(false));
