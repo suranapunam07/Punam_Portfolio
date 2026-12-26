@@ -4,32 +4,103 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Punam Surana</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="nav">
+    <a href="#top"><b>Punam</b></a>
+    <div class="links">
+      <a href="#skills">Tech Stack</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
   <section class="hero">
-    <h1 aria-label="Hello"><span id="typed" aria-hidden="true"></span><span class="cursor" aria-hidden="true">|</span></h1>
-    <p class="arrow"><a href="#id-card" aria-label="Scroll down">↓</a></p>
+    <h1 aria-label="Hello"><span id="typed"></span><span class="cursor">|</span></h1>
+    <a class="arrow" href="#id-card" aria-label="Scroll down">↓</a>
   </section>
 
   <section class="id-section" id="id-card">
-  <div class="badge">
-    <div class="strap"></div>
-    <div class="clip"></div>
-    <div class="card">
-      <div class="card-inner">
-        <div class="face back"></div>
-        <div class="face front">
-          <img src="photo.jpg" alt="Photo of Punam Surana">
-          <h2>Punam Surana</h2>
+    <div class="badge">
+      <div class="strap"></div>
+      <div class="clip"></div>
+      <div class="card">
+        <div class="card-inner">
+          <div class="face back"></div>
+          <div class="face front">
+            <img src="photo.jpg" alt="Photo of Punam Surana">
+            <h2>Punam Surana</h2>
+          </div>
         </div>
       </div>
     </div>
+    <div class="intro">
+      <h2>Hi, I'm Punam</h2>
+      <p><span id="role"></span><span class="cursor">|</span></p>
+    </div>
+  </section>
+
+  <section class="page" id="skills">
+    <h2>My Tech Stack</h2>
+    <div class="stack"></div>
+  </section>
+
+  <section class="page" id="about">
+  <div class="about-box">
+    <h2 class="tagline">Turning curiosity into code, and code into solutions.</h2>
+    <p>Hi, I'm Punam, a Software Engineering student at VIT Pune. I've always been curious about how technology works, not just what it does on the screen but what happens behind it. That curiosity is what drives me to learn, build and keep improving.</p>
+    <p>I enjoy backend development and AI/ML. I like taking an idea, breaking it into smaller problems and working through them until it becomes something useful. When I get stuck, I ask questions, try another approach and learn from it.</p>
+    <p>As a teammate, I bring a willingness to learn, openness to feedback and the commitment to finish what I start. I want to help build products that make people's lives a little easier.</p>
   </div>
-  <p class="role"><span id="role"></span><span class="cursor">|</span></p>
-</section>>
+</section>
+ <section class="page" id="projects">
+  <h2>Projects</h2>
+  <div class="track"></div>
+  <div class="arrows">
+    <button id="prev" aria-label="Previous project">←</button>
+    <button id="next" aria-label="Next project">→</button>
+  </div>
+<section class="page" id="experience">
+  <h2>Experience</h2>
+  <div class="exp-grid">
+
+    <div class="col">
+      <h3>Internship</h3>
+      <div class="timeline">
+        <article class="job" style="--i:0">
+          <h4>AI Web Development Intern</h4>
+          <small>InAmigos Foundation · Oct 2026</small>
+          <p>Worked on web development tasks, including a personal profile website as well as InAmigos Website improvement.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>Extracurricular</h3>
+      <div class="timeline">
+        <article class="job" style="--i:1">
+          <h4>Technical Coordinator</h4>
+          <small>Software Engineering Student Association · Oct 2026 – Present</small>
+          <p>Supporting technical activities and events.</p>
+        </article>
+        <article class="job" style="--i:2">
+          <h4>Design Coordinator</h4>
+          <small>Industry Institute Interaction &amp; Outreach Council · 2026–27</small>
+          <p>Handling design work for alumni and outreach activities.</p>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <section class="page" id="certifications"><h2>Certifications</h2></section>
+  <section class="page" id="contact"><h2>Contact</h2></section>
 
   <script src="script.js"></script>
 </body>
